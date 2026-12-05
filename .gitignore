@@ -6,3 +6,9 @@ blob-report/
 
 # saved login sessions — never commit these
 playwright/.auth/
+
+.agents/
+.opencode/
+.playwright-mcp/
+opencode.json
+skills.sh
