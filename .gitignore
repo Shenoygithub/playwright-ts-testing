@@ -1,0 +1,8 @@
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+.env
+
+# saved login sessions — never commit these
+playwright/.auth/
