@@ -18,58 +18,58 @@ Plain English. Say each answer out loud in 60 seconds.
 - [x] **1. What is Playwright? Why use it instead of Selenium or Cypress?**
 > Playwright is a tool that controls a real browser from code. It waits for the page by itself, it can run many tests at the same time, and it records what happened when a test failed. Selenium needs more setup and more waiting code from you. Cypress has trouble with more than one tab or one browser.
 
-- [X] **2. What are browser, context, and page?**
+- [x] **2. What are browser, context, and page?**
 > The browser is the whole program. A context is like a fresh private window — its own cookies, its own memory. A page is one tab inside it. Every test gets its own context, so one test cannot affect another.
 
-- [X] **3. What does `fullyParallel` do?**
+- [x] **3. What does `fullyParallel` do?**
 > It lets tests inside the same file run at the same time, not only tests in different files. You turn it off when tests in a file depend on each other.
 
-- [X] **4. What is the difference between `--headed`, `--ui`, and `--debug`?**
+- [x] **4. What is the difference between `--headed`, `--ui`, and `--debug`?**
 > Headed just shows the browser window. UI mode is a screen where you can click through results and watch a test again. Debug stops the test before the first step, so you can run it one step at a time.
 
-- [X] **5. How do you run only the smoke tests?**
+- [x] **5. How do you run only the smoke tests?**
 > Give the test a tag like `@smoke`, then run with `--grep @smoke`.
 
 ---
 
 ## Locators
 
-- [X] **6. Why use role-based locators?**
+- [x] **6. Why use role-based locators?**
 > Because they find elements the way a user sees them — a button, a link, a heading. They don't break when the CSS or the page layout changes.
 
-- [X] **7. What is a strict mode violation, and how do you fix it?**
+- [x] **7. What is a strict mode violation, and how do you fix it?**
 > It means your locator found more than one element, and Playwright will not guess which one you want. Fix it by being more specific — filter by text, add the name, or search inside a smaller part of the page. Using `.first()` hides the problem instead of fixing it.
 
-- [X] **8. `getByRole` vs `getByText` vs `getByTestId`?**
+- [x] **8. `getByRole` vs `getByText` vs `getByTestId`?**
 > Role is best, because it matches what the user sees. Text is fine, but it breaks when the wording changes. `testId` is an agreement with the developers — use it when there is no natural way to find the element.
 
-- [X] **9. How do you pick one item from a list?**
+- [x] **9. How do you pick one item from a list?**
 > Start from the list item that contains the product name, then search inside it for the button. Never use a position number like "item 3" — the list changes.
 
 ---
 
 ## Waits and assertions
 
-- [X] **10. What is a web-first assertion?**
+- [x] **10. What is a web-first assertion?**
 > It is an assertion that keeps checking until it passes or time runs out. The old way checks only once, and gives up too early.
 
-- [X] **11. How does Playwright handle waiting?**
+- [x] **11. How does Playwright handle waiting?**
 > You don't write waits. Before clicking or typing, Playwright waits until the element is ready. Assertions also keep retrying. So the page can be slow and the test still works.
 
-- [X] **12. `toHaveText` vs `textContent()`?**
+- [x] **12. `toHaveText` vs `textContent()`?**
 > `toHaveText` keeps checking until the text matches. `textContent()` reads the text one time — if the page is not ready, you get old text or nothing.
 
-- [X] **13. Why should you never use `waitForTimeout`?**
+- [x] **13. Why should you never use `waitForTimeout`?**
 > It waits a fixed number of seconds, not for the page. If the page is slower, the test fails. If the page is fast, you wasted time. It is a guess.
 
 ---
 
 ## Hooks and fixtures
 
-- [~] **14. `beforeEach` vs `beforeAll` — when is `beforeAll` dangerous?**
+- [x] **14. `beforeEach` vs `beforeAll` — when is `beforeAll` dangerous?**
 > `beforeEach` runs before every test, so every test starts clean. `beforeAll` runs once and shares everything — one problem affects all the tests, and the order starts to matter. Also, `beforeAll` has no `page`, because no tab is open yet.
 
-- [~] **15. What is a fixture? How is it better than `beforeEach`?**
+- [x] **15. What is a fixture? How is it better than `beforeEach`?**
 > A fixture is something a test can ask for — a logged-in page, a user, an API client. Playwright builds it only when the test asks. It is reusable and it cleans up after itself. `beforeEach` runs for every test, even when the test doesn't need it.
 
 - [~] **16. What are fixture scopes?**
@@ -78,59 +78,59 @@ Plain English. Say each answer out loud in 60 seconds.
 - [~] **17. How do page objects get into tests?**
 > Through fixtures. The fixture creates the page object, and the test just asks for it by name. Tests never write `new LoginPage(page)`.
 
-- [ ] **18. How do you avoid logging in before every test?**
+- [x] **18. How do you avoid logging in before every test?**
 > Log in once, save the cookies to a file with `storageState`, and every test starts already logged in.
 
 ---
 
 ## Data and environment
 
-- [~] **19. How do you manage config for dev, staging, and prod?**
+- [x] **19. How do you manage config for dev, staging, and prod?**
 > Keep the values in `.env` files, one per environment, load them with dotenv, and read them in the config with a default. The `.env` file is not committed; `.env.example` is.
 
-- [ ] **20. How do you stop two parallel tests from using the same data?**
+- [~] **20. How do you stop two parallel tests from using the same data?**
 > Give each test its own data — add a timestamp or a random number to the name or email — or create the data through the API inside the test.
 
-- [ ] **21. How do you handle secrets in CI?**
+- [~] **21. How do you handle secrets in CI?**
 > Store them in CI secrets and pass them in as environment variables when the pipeline runs. Never put them in the code.
 
 ---
 
 ## Debugging
 
-- [ ] **22. A test passes locally but fails in CI. How do you debug it?**
+- [x] **22. A test passes locally but fails in CI. How do you debug it?**
 > Open the trace first. Then check the differences: CI runs without a screen, tests run in parallel, data may clash, the URL or environment may be different, and the machine may be slower.
 
-- [~] **23. What evidence do you keep?**
+- [x] **23. What evidence do you keep?**
 > Screenshot, video, and trace when a test fails, plus the HTML report. The trace is the most useful, because it has the page, the network calls, and the console.
 
-- [~] **24. What do you look at first in a trace?**
+- [x] **24. What do you look at first in a trace?**
 > The step that failed, the picture of the page at that moment, and the network tab to see if a request failed.
 
 ---
 
 ## Network and API
 
-- [~] **25. `page.route` vs `waitForResponse`?**
+- [x] **25. `page.route` vs `waitForResponse`?**
 > `route` lets you change the answer — fake it, block it, slow it down. `waitForResponse` only watches a real answer. With `route` you must always answer the request yourself, or it hangs.
 
-- [~] **26. How do you test error handling when the backend is down?**
+- [x] **26. How do you test error handling when the backend is down?**
 > Use `route` to return a 500, then check the page shows a clear error message and does not go blank.
 
-- [~] **27. Why use API tests and UI tests together?**
+- [x] **27. Why use API tests and UI tests together?**
 > API tests are much faster and do not break when the design changes. UI tests are kept for the main user journeys. Most checks go to the API; a few stay on the UI.
 
-- [~] **28. How do you validate an API response?**
+- [x] **28. How do you validate an API response?**
 > Check the status code, the content type, the shape of the data, the types, and the business rules — for example, the number of items returned matches the limit. Also test bad cases: 404, 401, 400.
 
 ---
 
 ## Flakiness
 
-- [~] **29. How do you deal with flaky tests?**
+- [x] **29. How do you deal with flaky tests?**
 > Retries hide the problem, so I treat every flaky result as a bug. The usual causes are fixed sleeps, shared data, weak locators, duplicate test data, and a slow environment. I repeat the run to reproduce it, then fix the cause.
 
-- [~] **30. When are retries acceptable?**
+- [x] **30. When are retries acceptable?**
 > Only as a safety net for network noise in CI — two retries, and every flaky result is written down and checked. Never instead of fixing the test.
 
 ---
